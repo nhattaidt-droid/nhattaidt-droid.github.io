@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bùi Nguyễn Nhật Tài</title>
+<meta name="claude:search" content="Portfolio kỹ sư nhiệt lạnh: buồng sấy bơm nhiệt 2 chế độ, máy xử lý gió tươi, dàn nóng, mô phỏng dòng khí đối chiếu với bài báo và thí nghiệm sấy. Có mô hình 3D tự ghép từng chi tiết thành máy: người xem kéo để xoay, cắt đôi, nhìn xuyên vỏ và bấm vào từng cụm. Trang nền tối, tự dựng bằng đàn con trỏ.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#071921;--ink:#eef8fb;--soft:#a9c6d1;--ice:#a9dbe9;--hot:#ef6d3c;--line:#24444f;--dk:#0b2530}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,.word{font-family:"Barlow Semi Condensed",Barlow,"Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4vw,52px)}h2{font-size:clamp(30px,3.6vw,48px)}h3{font-size:22px;line-height:1.2}
+p{margin:0;max-width:60ch;color:var(--soft)}img{max-width:100%;height:auto;display:block}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;padding:4px max(20px,2.6vw);border-bottom:1px solid var(--line)}
+header b{margin-right:auto;font-size:18px}nav{display:flex;gap:26px}nav a{padding:12px 0;text-decoration:none;font-weight:500}nav a:hover{color:var(--ice)}
+.hero{position:relative;display:grid;grid-template-columns:42% 58%;min-height:min(calc(100svh - 52px),820px);overflow:hidden;border-bottom:1px solid var(--line)}
+.word{position:absolute;left:0;right:0;top:2.2vw;text-align:center;font-size:21.6vw;line-height:.8;letter-spacing:-.01em;pointer-events:none;user-select:none;background:linear-gradient(90deg,var(--ice) 42%,var(--dk) 42%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-block:.06em .1em}
+.hero .txt{padding:calc(20vw + 24px) 2.6vw 40px max(20px,2.6vw);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.role{font-size:21px;font-weight:500;color:var(--ice)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--hot);color:#0b2530;font:600 17px/1 Barlow,"Segoe UI",sans-serif;text-decoration:none;border:0;cursor:pointer;margin-top:8px}.btn:hover{background:#ff8c61}
+.hero .field{background:var(--ice);position:relative}
+.hero .mach{position:absolute;z-index:1;right:1.5vw;bottom:2vw;width:min(47vw,calc((100svh - 60px)*.92),860px)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.grid>*{background:var(--bg);padding:clamp(20px,2.6vw,44px);grid-column:span 12}
+.c3{grid-column:span 3!important}.c4{grid-column:span 4!important}.c5{grid-column:span 5!important}.c6{grid-column:span 6!important}.c7{grid-column:span 7!important}
+.text{display:flex;flex-direction:column;gap:18px;justify-content:center}
+.grid>.ice{background:var(--ice);color:var(--dk)}.grid>.hot{background:var(--hot);color:var(--dk)}.grid>.white{background:#fff;color:var(--dk)}.white p{color:#41606c}
+.show{display:flex;flex-direction:column;justify-content:space-between;gap:10px;overflow:hidden;padding:clamp(12px,1.6vw,24px)!important}
+.c8{grid-column:span 8!important}
+.may{position:relative;padding:0!important;display:flex;flex-direction:column}.may canvas{display:block;width:100%;height:clamp(320px,calc(100svh - 150px),780px);cursor:grab;touch-action:pan-y;outline-offset:-4px}.may canvas:active{cursor:grabbing}
+.may .ten{position:absolute;left:clamp(14px,1.8vw,28px);top:clamp(12px,1.6vw,24px);font:700 clamp(20px,2.2vw,30px)/1.1 "Barlow Semi Condensed",Barlow,sans-serif;pointer-events:none;max-width:70%}.may .ten small{display:block;font:500 15px/1.4 Barlow,"Segoe UI",sans-serif}
+.dk{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:4px clamp(14px,1.8vw,28px) 10px}.kieu,.doi{display:flex;flex-wrap:wrap;gap:0 16px}
+.kieu button{font:600 16px/1 Barlow,"Segoe UI",sans-serif;min-height:44px;padding:0;background:none;border:0;border-bottom:3px solid transparent;color:inherit;cursor:pointer}.kieu button[aria-pressed=true]{border-color:currentColor}
+.chay{width:44px;height:44px;border:0;background:var(--dk);color:#fff;cursor:pointer;flex:none;display:grid;place-items:center}.chay svg{width:18px;height:18px;fill:currentColor}
+.ctl{display:flex;align-items:center;gap:14px;flex:1 1 260px}
+.gio{position:absolute;inset:0;height:auto!important;pointer-events:none}.nhan{position:absolute;inset:0;pointer-events:none;color:var(--dk)}.nhan div{position:absolute;transform:translate(-50%,-100%);background:#fff;padding:5px 10px 6px;font-size:15px;line-height:1.25;white-space:nowrap}.nhan div b{display:block}.nhan .t{color:#a03c12}.nhan .l{color:#13566f}
+.doi{gap:0}.doi button{flex:1 1 130px;font:600 16px/1.2 Barlow,"Segoe UI",sans-serif;min-height:52px;padding:8px 12px;border:1px solid #4d7382;background:none;color:inherit;cursor:pointer}.doi button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--dk)}
+.buoc{margin:0;padding-left:1.2em;color:var(--soft);display:grid;gap:8px}.buoc li::marker{color:var(--hot);font-weight:600}.nhac{color:var(--ice)}
+.bv{margin:0;padding:0!important;display:flex;flex-direction:column}.bv img{flex:1;width:100%;object-fit:contain;padding:clamp(12px,1.6vw,26px)}.bv figcaption{padding:12px clamp(16px,2vw,32px) 18px;border-top:1px solid var(--dk);color:#41606c}.bv b{color:var(--dk)}
+.c5.bv img,.c7.bv img{max-height:640px}
+.lech{display:grid;gap:12px;margin-block:20px 18px}.lech div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:center}.lech i{display:flex;align-items:center;justify-content:flex-end;height:34px;background:#3b6475;font:600 16px/1 Barlow,sans-serif;color:#fff;padding-right:10px;transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.lech .e i{background:var(--hot);color:var(--dk)}.b .lech.wait i{transform:scaleX(0)}
+input[type=range]{flex:1;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:grab}
+input::-webkit-slider-runnable-track{height:2px;background:currentColor}input::-moz-range-track{height:2px;background:currentColor}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:currentColor;border:0}input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:currentColor;border:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 16px/1 Barlow,"Segoe UI",sans-serif;min-height:44px;padding:0 14px;color:inherit;background:none;border:1px solid #4d7382;cursor:pointer}
+.chips button:hover{background:var(--ice);color:var(--dk)}.chips button[aria-pressed=true]{background:var(--hot);color:var(--dk);border-color:var(--hot)}
+.fact{color:var(--soft);line-height:1.35}.fact .big{font-size:clamp(28px,3.2vw,46px);display:block;margin-bottom:6px;white-space:nowrap;color:var(--ink)}
+.draw{padding:0!important;display:flex;flex-direction:column}.draw img{width:100%;flex:1;object-fit:contain;max-height:520px;padding:16px}.draw p{padding:14px clamp(20px,2.4vw,40px) 20px;border-top:1px solid var(--dk)}
+.air{width:100%;height:auto;display:block}.air text{font:500 17px Barlow,"Segoe UI",sans-serif;fill:var(--ink)}.air .n{font:700 34px "Barlow Semi Condensed",Barlow,sans-serif}
+
+.dot{animation:go 5s linear infinite}@keyframes go{to{transform:translateX(120px)}}
+.drop{animation:fall 1.8s ease-in infinite}@keyframes fall{0%{transform:none;opacity:0}15%{opacity:1}100%{transform:translateY(52px);opacity:0}}
+.bar{display:flex;height:64px;margin-block:20px 10px}.bar i:first-child{width:81.9%;background:var(--ice)}.bar i:last-child{width:18.1%;background:var(--hot)}
+.lab{display:flex;justify-content:space-between;gap:16px;line-height:1.3;color:var(--soft)}.lab b{color:var(--ink)}.lab span:last-child{text-align:right}
+.cfd{padding:0!important}.cfd img{width:100%;aspect-ratio:480/270;object-fit:cover}.cfd div{padding:18px clamp(20px,2.4vw,40px) 26px}.cfd p{margin-top:6px}
+.chart{width:100%;height:auto;display:block;overflow:visible}.chart text{font:500 15px Barlow,"Segoe UI",sans-serif;fill:var(--soft)}.chart .v{font-weight:600;fill:var(--ink)}
+.chart path.ln{fill:none;stroke-width:3;stroke-dasharray:1}.chart rect{transform-box:fill-box;transform-origin:bottom}
+.b .wait .ln{stroke-dashoffset:1}.b .wait rect{transform:scaleY(0)}
+.ln{transition:stroke-dashoffset 1.8s .1s ease-in-out}.chart rect{transition:transform .9s cubic-bezier(.2,.8,.2,1)}.chart rect:nth-of-type(2){transition-delay:.15s}.chart rect:nth-of-type(3){transition-delay:.3s}
+.small{font-size:15px}
+.steps{counter-reset:none}.steps h3{color:var(--ice);margin-bottom:6px}
+footer{position:relative;min-height:min(86svh,680px);padding:clamp(28px,4vw,64px) max(20px,2.6vw);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+footer .me{display:flex;flex-direction:column;gap:14px;align-items:flex-start}.me img{width:104px;height:134px;object-fit:cover;object-position:50% 70%;background:#fff}
+.mail{font-size:clamp(20px,2.4vw,30px);font-weight:600;color:var(--hot);display:inline-block;padding-block:6px}
+.fan{aspect-ratio:1;width:min(100%,460px);margin:auto;border:1px solid var(--line);border-radius:50%}
+#cv{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
+#pill{position:fixed;z-index:10;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:none;align-items:center;gap:14px;background:#02090d;color:#fff;border:1px solid #4d7382;padding:0 6px 0 16px;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#pill.on{display:flex}#pill button{font:600 15px/1 Barlow,"Segoe UI",sans-serif;min-height:44px;padding:0 12px;background:none;border:0;color:var(--ice);cursor:pointer}
+/* lớp đang chờ dựng: giữ nguyên chỗ, chỉ chưa hiện */
+.b .wait{clip-path:inset(0 100% 100% 0)}
+@media(max-width:1000px){.c3,.c4{grid-column:span 6!important}.c5,.c7,.c8,.wide,#buong-say>.text,#hai-che-do>.text,#san-pham>.text,#ban-ve>.text{grid-column:span 12!important}.may{order:-1}#san-pham .may[data-m=doas]{order:0}#san-pham>*{order:0}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.word{background:none;color:var(--ice);top:18px}.hero .field{order:-1;margin-top:calc(19vw + 22px);height:72vw}.hero .mach{right:4vw;top:calc(18vw + 22px);bottom:auto;width:92vw}.hero .txt{padding:26px 20px 34px}
+ .c6{grid-column:span 12!important}footer{grid-template-columns:1fr}.fan{width:min(74vw,340px)}}
+@media(max-width:620px){.c4{grid-column:span 12!important}.fact{padding:18px 16px!important}.fact .big{font-size:27px}nav{gap:0 12px;width:100%;justify-content:space-between;font-size:16px}header b{padding-top:8px}.may canvas{height:min(104vw,70svh)}.nhan div{font-size:13px;padding:3px 7px}html{scroll-padding-top:100px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.b .wait{clip-path:none}#cv,#pill{display:none!important}}
+
+/* ===== mỗi mục lớn một màn hình ===== */
+:root{--hd:58px}html{scroll-snap-type:y mandatory;scroll-padding-top:var(--hd)!important}
+header{height:var(--hd);flex-wrap:nowrap;padding-block:0}header b{white-space:nowrap}nav{gap:22px;white-space:nowrap}nav a{flex:none;border-bottom:3px solid transparent;color:var(--soft)}nav a[aria-current]{color:var(--ink);border-color:var(--hot)}
+.man{min-height:calc(100svh - var(--hd))!important;scroll-snap-align:start;scroll-snap-stop:always;border-bottom:0!important}
+.m .man{opacity:0;transition:opacity .4s}.m .man.on{opacity:1}
+.grid.man{grid-template-rows:minmax(0,1fr)}.grid.man .fact{padding-block:16px}
+.man h2{font-size:clamp(34px,min(4vw,8.4svh),60px)}
+.man .may canvas:first-child{flex:1 1 0;height:0;min-height:300px}
+.bv[hidden],.cfd [hidden]{display:none}.man .bv{min-height:0}.man .bv img{flex:1 1 0;height:0;min-height:260px;max-height:none!important}
+.xem button{flex:1 1 90px}
+#tang-soi .c4{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.man .cfd{display:flex;flex-direction:column;justify-content:center}.cfd figure{margin:0}.cfd .xem{padding:0!important}.cfd .xem button{border-width:0 1px 1px 0}.cfd img{max-height:calc(100svh - var(--hd) - 200px);min-height:200px}
+#mo-phong .text{gap:12px}#mo-phong .lech{gap:6px;margin:0}#mo-phong .lech i{height:26px}
+footer.man{grid-template-rows:minmax(0,1fr) auto;padding:0;gap:0 32px}footer .me{padding:20px max(20px,2.6vw)}footer .fan{width:min(100%,440px,58svh);margin:auto}
+footer .steps{grid-column:1/-1;border-block:1px solid var(--line)}footer .steps>*{padding-block:20px}.me img{object-position:50% 20%!important}
+@media(max-width:1000px){:root{--hd:96px}header{flex-wrap:wrap;align-content:center;gap:0}header b{width:100%;padding:0!important}nav{width:100%;overflow-x:auto;scrollbar-width:none;gap:22px!important;justify-content:flex-start!important;position:relative}
+ .grid.man{grid-template-rows:none;align-content:start}.grid.man>.may,.grid.man>.bv{order:0!important}
+ .man .may canvas:first-child{flex:none;height:clamp(260px,42svh,560px)}.man .bv img{flex:none;height:auto;max-height:52svh!important;min-height:0}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*clamp(20px,2.6vw,44px));scroll-snap-type:none}.chips button{flex:none}
+ .grid.man .text{gap:12px;padding-block:20px 16px}.grid.man .c4,.grid.man .c5,.grid.man .c7{grid-column:span 12!important}.grid.man .c4.fact{grid-column:span 4!important}
+ #hai-che-do{background:var(--bg);gap:0;column-gap:1px}#hai-che-do>.text{display:contents}#hai-che-do>.text>*{grid-column:1/-1;margin:0 clamp(20px,2.6vw,44px) 14px}#hai-che-do h2{margin-top:20px!important}#hai-che-do .may{order:1!important;margin-bottom:14px}#hai-che-do .buoc,#hai-che-do .small{order:2}#hai-che-do .fact{order:3;border-top:1px solid var(--line)}
+ #tang-soi .show{order:0}#tang-soi .show img{max-height:30svh;width:auto}.cfd img{max-height:none}}
+@media(max-width:1000px){.grid.man{background:var(--bg)}.grid.man>*{box-shadow:0 0 0 1px var(--line)}#hai-che-do>*{box-shadow:none}.grid.man>.text{order:-1!important}
+ .man .may canvas:first-child{height:clamp(240px,48svh,600px)}#tang-soi .show{padding:8px!important}}
+@media(max-width:760px){.hero .field{height:min(72vw,44svh)}.hero .mach{width:min(92vw,56svh)}footer .fan{display:none}}
+@media(max-width:620px){.man .may canvas:first-child{height:clamp(220px,36svh,400px)}.dk{padding-block:0 4px}#buong-say .nhac{display:none}#tang-soi .show img{max-height:22svh}.man .lech i{height:20px!important;font-size:14px}.man .lech{gap:4px!important}
+ .grid.man .c4.fact{grid-column:span 12!important}.grid.man .fact{padding:12px 20px!important}#hai-che-do .fact .big{display:inline;margin-right:10px}.steps .c3{padding:14px 16px!important}footer .fan{display:none}.fact .big{white-space:normal}}
+@media(min-width:1001px) and (max-height:760px){.grid.man .text{padding-block:14px;gap:10px}#hai-che-do h2{font-size:38px}#hai-che-do .buoc{gap:3px;font-size:16px;line-height:1.4}#hai-che-do .small{line-height:1.35}.grid.man .fact{padding-block:10px;font-size:15px}.fact .big{font-size:32px;margin-bottom:2px}}
+@media print{.man{opacity:1!important;min-height:0!important}.bv[hidden],.cfd [hidden]{display:block}}
+</style></head><body>
+<header><b>Bùi Nguyễn Nhật Tài</b><nav aria-label="Mục lục"><a href="#buong-say">Buồng sấy</a><a href="#hai-che-do">Hai chế độ</a><a href="#may-4000">Gió tươi 4000</a><a href="#odu-125">ODU 125</a><a href="#ban-ve">Bản vẽ</a><a href="#tang-soi">Tầng sôi</a><a href="#mo-phong">Mô phỏng</a><a href="#lien-he">Liên hệ</a></nav></header>
+<main>
+<section class="hero man"><div class="txt"><h1>Bùi Nguyễn Nhật Tài</h1><p class="role">Kỹ sư nhiệt lạnh</p><p>Tôi thiết kế máy sấy bơm nhiệt và máy xử lý không khí: tính chu trình lạnh, dựng máy trong SolidWorks rồi ra bản vẽ cho xưởng.</p><a class="btn" href="#buong-say">Xem các máy đã thiết kế</a></div><div class="field" data-f></div><div class="word" data-b aria-hidden="true">PORTFOLIO</div><img class="mach" data-b src="anh/bia.webp" width="1600" height="1200" alt="Mô hình buồng sấy 2 chế độ"></section>
+<section class="grid man" id="buong-say">
+ <div class="c4 text"><h2>Buồng sấy 2 chế độ</h2>
+  <p>Buồng sấy bơm nhiệt có hai cụm dàn lạnh. Một cụm chạy trong, một cụm chạy ngoài. Máy chuyển qua lại giữa hai cụm để rút ẩm nhanh hơn theo thời tiết.</p>
+  <p class="nhac">Kéo để xoay máy. Bấm vào một cụm để xem tên.</p>
+  <div class="chips" data-for="g4"></div></div>
+ <div class="c8 ice may" data-f data-m="g4"><canvas tabindex="0" role="img" aria-label="Mô hình 3D buồng sấy 2 chế độ. Kéo để xoay, bấm vào một cụm để xem tên."></canvas><div class="ten" aria-live="polite"></div><div class="dk"><div class="kieu" role="group" aria-label="Cách xem"></div><label class="ctl"><button type="button" class="chay" aria-label="Chạy lại"></button><input type="range" id="r-g4" min="0" max="1000" value="0" aria-label="Kéo tới lui"></label></div></div>
+ <div class="c3 fact"><span class="big">5 × 3,15 × 3 m</span>kích thước buồng sấy</div>
+ <div class="c3 fact"><span class="big">6 xe</span>khay sấy mỗi mẻ</div>
+ <div class="c3 fact"><span class="big">2 × 1,6 m</span>dàn nóng, 6 quạt đối lưu</div>
+ <div class="c3 fact"><span class="big">8 cụm</span>lắp ráp riêng, đã kiểm va chạm</div>
+</section>
+<section class="grid man" id="hai-che-do">
+ <div class="c8 ice may cd" data-f data-m="cd"><canvas tabindex="0" role="img" aria-label="Đường gió trong buồng sấy ở chế độ đang chọn"></canvas><canvas class="gio" aria-hidden="true"></canvas><div class="nhan"></div></div>
+ <div class="c4 text"><h2>Gió đi thế nào ở mỗi chế độ</h2>
+  <div class="doi" role="group" aria-label="Chọn chế độ"><button type="button" id="cd-trong" aria-pressed="true">Cụm chạy trong</button><button type="button" id="cd-ngoai" aria-pressed="false">Cụm chạy ngoài</button></div>
+  <ol class="buoc" id="buoc"></ol><p class="small">Khi thời tiết ở giữa hai trường hợp, máy chạy thử từng cụm rồi giữ cụm hút ẩm tốt hơn.</p></div>
+ <div class="c4 fact"><span class="big">38 kg/h</span>nước tách khỏi gió</div>
+ <div class="c4 fact"><span class="big">55,6 kW</span>nhiệt dàn nóng trả lại buồng</div>
+ <div class="c4 wide fact"><span class="big">COP 5,5</span>chỉ tốn 10,1 kW điện máy nén. Số tính bằng Unilab Coils 9.0, môi chất R407C.</div>
+</section>
+<section class="grid man" id="may-4000">
+ <div class="c8 ice may" data-f data-m="doas"><canvas tabindex="0" role="img" aria-label="Mô hình 3D máy xử lý gió tươi 4000. Kéo để xoay, bấm vào một cụm để xem tên."></canvas><div class="ten" aria-live="polite"></div><div class="dk"><div class="kieu" role="group" aria-label="Cách xem"></div><label class="ctl"><button type="button" class="chay" aria-label="Chạy lại"></button><input type="range" id="r-doas" min="0" max="1000" value="0" aria-label="Kéo tới lui"></label></div></div>
+ <div class="c4 text"><h2>Máy xử lý gió tươi 4000 m³/h</h2>
+  <p>Vỏ 2000 × 1029 × 1200 mm, khung nhôm, panel PU 25 mm. Bên trong chừa chỗ cho lọc G4 và F8, quạt EC và ba coil. Coil rút ra được từ mặt trước để bảo trì.</p>
+  <div class="chips" data-for="doas"></div>
+  <p class="small">Thiết kế sơ bộ, chưa chế tạo mẫu. Quạt, coil và lọc chưa đưa vào mô hình.</p></div>
+</section>
+<section class="grid man" id="odu-125">
+ <div class="c4 text"><h2>Dàn nóng ngoài trời ODU 125</h2>
+  <p>Hai máy nén, hai quạt hướng trục, dàn ngưng bọc quanh thân máy. Mô hình có đủ ống đồng, bình, van và hộp điện.</p>
+  <div class="chips" data-for="odu"></div></div>
+ <div class="c8 hot may" data-f data-m="odu"><canvas tabindex="0" role="img" aria-label="Mô hình 3D dàn nóng ODU 125. Kéo để xoay, bấm vào một cụm để xem tên."></canvas><div class="ten" aria-live="polite"></div><div class="dk"><div class="kieu" role="group" aria-label="Cách xem"></div><label class="ctl"><button type="button" class="chay" aria-label="Chạy lại"></button><input type="range" id="r-odu" min="0" max="1000" value="0" aria-label="Kéo tới lui"></label></div></div>
+</section>
+<section class="grid man" id="ban-ve">
+ <div class="c4 text"><h2>Từ mô hình ra bản vẽ</h2><p>Máy 4000 có 94 mã tôn. Mỗi mã có một file DXF tỉ lệ 1:1, kèm 1 bản bố trí chung và 9 bản chế tạo khổ A1.</p><div class="doi xem" role="group" aria-label="Chọn bản vẽ"><button type="button" data-t="bv-ga" aria-pressed="true">Bố trí chung</button><button type="button" data-t="bv-ma" aria-pressed="false">Mã chi tiết</button><button type="button" data-t="bv-trai" aria-pressed="false">Hình trải</button></div></div>
+ <figure class="c8 white bv" id="bv-ga" data-f><img src="anh/ga.webp" width="1500" height="413" alt="Bản bố trí chung nhìn từ phải, mặt cắt A-A và nhìn từ trái"><figcaption><b>Bố trí chung.</b> Mặt cắt A-A cho thấy thứ tự lọc, quạt và ba coil theo chiều gió.</figcaption></figure>
+ <figure class="c8 white bv" id="bv-ma" data-f hidden><img src="anh/bungroi.webp" width="1200" height="1308" alt="Hình bung rời máy 4000 với mã của từng tấm tôn"><figcaption><b>Mã chi tiết.</b> Thợ tìm tấm tôn trên hình rồi lấy đúng file cắt.</figcaption></figure>
+ <figure class="c8 white bv" id="bv-trai" data-f hidden><img src="anh/fab.webp" width="1500" height="1402" alt="Hình trải bốn khay khung đỡ coil, có vị trí lỗ và đường chấn"><figcaption><b>Hình trải.</b> Vị trí lỗ đo từ một góc, nét đứt là đường chấn, bên phải là hình sau khi chấn.</figcaption></figure>
+</section>
+<section class="grid man" id="tang-soi">
+ <div class="c4 white show" data-f><img src="anh/pea.webp" width="613" height="510" style="margin:auto" alt="Mô hình máy sấy tầng sôi cho đậu Hà Lan"></div>
+ <div class="c4 text"><h2>Máy sấy tầng sôi cho đậu Hà Lan</h2><p>Luận văn tốt nghiệp. Tôi thiết kế máy 50 kg/mẻ và thí nghiệm trên máy nhỏ 600 g/mẻ. Tầng sôi đưa đậu xuống dưới 15 % ẩm sau 360 phút, bơm nhiệt thường cần 450 phút.</p></div>
+ <div class="c4 wide"><h3>Độ ẩm của đậu ở 50 °C, số đo (%)</h3><svg class="chart" id="curve" viewBox="0 -6 440 262" role="img" aria-label="Đường cong sấy: tầng sôi khô nhanh hơn bơm nhiệt thường 90 phút"></svg></div>
+</section>
+<section class="grid man" id="mo-phong">
+ <div class="c5 text"><h2>Đối chiếu mô phỏng dòng khí với bài báo</h2><p>Rakyat và cộng sự (2021) mô phỏng gió trong máy sấy 18 khay và thử sáu dạng buồng. Tôi dựng lại các dạng buồng đó bằng Ansys Fluent, cùng mô hình rối và cùng vận tốc gió vào 6,17 m/s. Sau đó tôi lấy vận tốc gió trên các khay so với số liệu trong bài.</p><p class="small"><a href="https://doi.org/10.14456/easr.2021.69">Rakyat và cộng sự, EASR 48(6), 2021</a>. Tiểu luận cao học.</p><h3>Độ lệch so với số liệu bài báo (%)</h3><div class="lech" id="lech"></div><p class="small">Trung bình của bốn chỉ tiêu: vận tốc trung vị và độ trải vận tốc ở hai xe khay. Dạng C đang tính lại nên chưa đưa vào.</p></div>
+ <div class="c7 cfd"><div class="doi xem" role="group" aria-label="Chọn dạng buồng"><button type="button" data-t="cfd-e" aria-pressed="true">Dạng E</button><button type="button" data-t="cfd-b" aria-pressed="false">Dạng B</button></div><figure id="cfd-e"><img src="anh/cfd-E.webp" width="960" height="540" alt="Trường vận tốc dạng E: gió dồn vào các khay phía trên"><div><h3>Dạng E khớp bài báo nhất</h3><p>Hai cánh hướng gió, vách sau bo 50 cm. Gió dồn vào các khay phía trên, đáy buồng còn vùng gió yếu.</p></div></figure>
+ <figure id="cfd-b" hidden><img src="anh/cfd-B.webp" width="960" height="540" alt="Trường vận tốc dạng B: gió chia đều giữa các khay"><div><h3>Dạng B chia gió đều, dễ chế tạo</h3><p>Bỏ hai cánh, vách trước bo 70 cm. Bài báo cũng chọn dạng này. Vận tốc tôi tính còn cao hơn bài báo nhiều, nên tôi chỉ dùng kết quả để so các dạng buồng với nhau.</p></div></figure></div>
+</section>
+</main>
+<footer id="lien-he" class="man"><div class="me"><img src="anh/face.webp" width="472" height="629" alt="Ảnh chân dung Bùi Nguyễn Nhật Tài"><h2>Bùi Nguyễn Nhật Tài</h2><a class="mail" href="mailto:nhattaild@gmail.com">nhattaild@gmail.com</a><p>Thiết kế HVAC và sấy bơm nhiệt<br>SolidWorks, AutoCAD, Ansys Fluent, Unilab Coils</p><button class="btn" id="again" type="button">Dựng lại trang</button></div><div class="fan" id="fan" aria-hidden="true"></div><div class="grid steps">
+ <div class="c3"><h3>Tính</h3><p>Tải ẩm, chu trình lạnh, chọn coil và quạt.</p></div>
+ <div class="c3"><h3>Dựng 3D</h3><p>SolidWorks, mỗi cụm lắp là một file riêng.</p></div>
+ <div class="c3"><h3>Kiểm</h3><p>Va chạm giữa các chi tiết, lỗ bắt vít, thứ tự lắp.</p></div>
+ <div class="c3"><h3>Xuất xưởng</h3><p>Bản vẽ AutoCAD, hình trải tôn, DXF và bảng vật tư.</p></div>
+</div></footer>
+<script src="m3/xem.js"></script><script src="m3/cau-hinh.js"></script><canvas id="cv" aria-hidden="true"></canvas><div id="pill"><span id="cnt"></span><button type="button" id="skip">Bỏ qua</button></div>
+<script>{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ===== Máy 3D: tự ghép khi cuộn tới, chạm vào lúc nào cũng được =====
+const KIEU=[['ghep','Ghép máy','k'],['cat','Cắt đôi','cut'],['xuyen','Nhìn xuyên vỏ','xray'],['bung','Bung rời','ex']];
+const I_CHAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l11 7-11 7z"/></svg>',I_DUNG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1h4v14H2zM10 1h4v14h-4z"/></svg>';
+const xoay=(cv,S)=>{let p=null;cv.addEventListener('pointerdown',e=>{p={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:e.pointerType};S.spin=0;try{cv.setPointerCapture(e.pointerId)}catch{}});
+ cv.addEventListener('pointermove',e=>{if(!p||!S.v)return;S.v.yaw-=(e.clientX-p.x)*.008;S.v.pit=Math.max(.02,Math.min(1.4,S.v.pit+(e.clientY-p.y)*.006));p.x=e.clientX;p.y=e.clientY;S.lam()});
+ cv.addEventListener('pointerup',e=>{if(p&&S.v&&Math.hypot(e.clientX-p.x0,e.clientY-p.y0)<6&&S.bam){const r=cv.getBoundingClientRect();S.bam((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)}p=null});cv.addEventListener('pointercancel',()=>p=null);
+ cv.addEventListener('keydown',e=>{const d={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!d||!S.v)return;e.preventDefault();S.v.yaw+=d[0];S.v.pit=Math.max(.02,Math.min(1.4,S.v.pit+d[1]));S.lam()})};
+const gan=new IntersectionObserver(es=>es.forEach(e=>{e.target._thay=e.isIntersecting;if(e.isIntersecting)e.target._mo?.()}),{rootMargin:'500px 0px'});
+for(const box of document.querySelectorAll('.may[data-m]')){const m=box.dataset.m;if(m==='cd')continue;const cv=box.querySelector('canvas'),ten=box.querySelector('.ten'),r=box.querySelector('input'),nut=box.querySelector('.chay'),chips=document.querySelector(`[data-for=${m}]`),C=MAY[m];
+ const S={v:null,kieu:'ghep',spin:0,chay:null,cho:false};let raf=0,last=0;
+ const gt=()=>KIEU.find(k=>k[0]===S.kieu)[2],hien=i=>{nut.innerHTML=S.chay?I_DUNG:I_CHAY;nut.setAttribute('aria-label',S.chay?'Dừng':'Chạy lại')};
+ const nhan=()=>{const v=S.v;if(!v)return;const c=v.sel?C.cum[v.sel-1]:null,d=v.dang();const t=c?[c.ten,`${c.n} chi tiết`]:S.kieu==='ghep'&&!d.xong?[d.ten,`Lắp cụm ${d.i+1}/${C.cum.length}`]:null,h=t?`${t[0]}<small>${t[1]}</small>`:'';if(ten._h!==h)ten.innerHTML=ten._h=h};
+ const ve=n=>{raf=0;const v=S.v,dt=Math.max(0,Math.min(60,n-last));last=n;const p=gt();if(S.chay){const c=S.chay;c.t+=dt;const q=Math.min(1,c.t/c.ms);v[p]=c.a+(c.b-c.a)*(p==='k'?q:q*q*(3-2*q));if(p==='k'&&S.spin)v.yaw=C.yaw-(1-q)*1.5;r.value=v[p]*1000;if(q>=1){S.chay=null;hien()}}
+  let dong=!!S.chay;for(const [,,o]of KIEU){if(o===p)continue;let g=o==='k'?1:0;if(o==='xray'&&v.sel&&!C.cum[v.sel-1].vo&&p!=='cut')g=1;const e=g-v[o];if(Math.abs(e)>.004){v[o]+=e*Math.min(1,dt/140);dong=true}else v[o]=g}
+  v.ve();nhan();if(dong)lam()};
+ const lam=S.lam=()=>{if(!raf&&S.v){if(performance.now()-last>200)last=performance.now();raf=requestAnimationFrame(ve)}};
+ const chay=(b=1,ms)=>{const p=gt();if(!S.v){S.cho=true;return}if(still){S.v[p]=b;r.value=b*1000;return lam()}let a=S.v[p];if(Math.abs(a-b)<.01)a=S.v[p]=1-b;S.chay={a,b,t:0,ms:(ms||(p==='k'?C.cum.length*1250:1500))*Math.abs(b-a)};hien();lam()};
+ const chon=k=>{S.kieu=k;S.chay=null;S.spin=0;box.querySelectorAll('.kieu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));r.value=S.v?S.v[gt()]*1000:0;hien()};
+ box.querySelector('.kieu').innerHTML=KIEU.map(([k,t])=>`<button type="button" id="k-${m}-${k}" data-k="${k}" aria-pressed="${k==='ghep'}">${t}</button>`).join('');hien();
+ box.querySelector('.kieu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S.v)return;chon(b.dataset.k);if(gt()!=='k')S.v[gt()]=0;else S.v.k=0;chay()});
+ r.addEventListener('input',()=>{S.chay=null;S.spin=0;hien();if(S.v){S.v[gt()]=r.value/1000;lam()}});
+ nut.addEventListener('click',()=>{if(S.chay){S.chay=null;hien();return}S.spin=0;if(gt()==='k'&&S.v)S.v.k=S.v.k>.995?0:S.v.k;chay(gt()!=='k'&&S.v[gt()]>.5?0:1)});
+ const danh=i=>{if(!S.v)return;S.v.sel=S.v.sel===i?0:i;chips.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j+1===S.v.sel));if(S.v.sel&&S.kieu==='ghep'&&S.v.k<1){S.chay=null;S.v.k=1;r.value=1000;hien()}lam()};
+ S.bam=(x,y)=>{const i=S.v.cham(x,y);if(i)danh(i);else if(S.v.sel)danh(S.v.sel)};
+ chips.innerHTML=C.cum.map((c,i)=>`<button type="button" id="b-${m}-${i}" aria-pressed="false">${c.ten}</button>`).join('');
+ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)danh([...chips.children].indexOf(b)+1)});
+ xoay(cv,S);
+ box._mo=()=>{if(S.mo)return;S.mo=1;ten.innerHTML='<small>Đang tải mô hình</small>';May3D.mo(cv,m,{...C,bg:box.classList.contains('hot')?[.937,.427,.235]:undefined}).then(v=>{S.v=v;v.k=still||S.xong?1:0;ten.innerHTML=ten._h='';lam();if(S.cho)chay()}).catch(()=>{ten.innerHTML='';const i=new Image;i.src=`anh/${m}-full.webp`;i.alt='Máy đã lắp';i.style.cssText='width:100%;flex:1;object-fit:contain;padding:24px';cv.replaceWith(i);box.querySelector('.dk').remove()})};
+ cv._reset=()=>{S.cho=false;S.chay=null;S.spin=1;if(S.v){S.kieu='ghep';chon('ghep');S.v.k=0;S.v.sel=0;lam()}else S.kieu='ghep';S.spin=1};
+ cv._done=()=>{S.spin=1;chay()};
+ addEventListener('resize',lam);S.spin=1;gan.observe(box);if(still)S.xong=1}
+// ===== Hai chế độ: gió chạy trên đúng hình buồng sấy =====
+{const box=document.querySelector('.may.cd'),cv=box.querySelector('canvas'),fx=box.querySelector('.gio'),lb=box.querySelector('.nhan'),C=MAY.cd,S={v:null,cd:'trong'};let raf=0,thay=false,u=0,last=0;
+ const dat=k=>{S.cd=k;for(const q of['trong','ngoai'])$('cd-'+q).setAttribute('aria-pressed',q===k);$('buoc').innerHTML=C[k].buoc.map(b=>`<li>${b}</li>`).join('');lb.innerHTML=C[k].nhan.map(n=>`<div>${n.h}</div>`).join('');if(S.v)S.v.C.cum.forEach((c,i)=>S.v.part.forEach(p=>{if(p.id===i+1)p.col=(p.g0??=p.col);if(p.id===i+1&&C[k].mo.includes(i+1))p.col=[.78,.84,.87]}));lam()};
+ const ve=n=>{raf=0;const v=S.v;if(!v)return;const dt=Math.max(0,Math.min(60,n-last));last=n;if(!still)u+=dt/1000;v.ve();
+  const r=cv.getBoundingClientRect(),q=Math.min(2,devicePixelRatio||1),W=r.width,H=r.height;if(fx.width!==Math.round(W*q)||fx.height!==Math.round(H*q)){fx.width=Math.round(W*q);fx.height=Math.round(H*q)}fx.style.height=H+'px';const g=fx.getContext('2d');g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,W,H);g.lineCap=g.lineJoin='round';
+  for(const d of C[S.cd].duong){const P=d.p.map(p=>{const s=v.chieu(p);return[s[0]*W,s[1]*H]});const M=[P[0]];for(let i=1;i<P.length-1;i++){const a=P[i-1],b=P[i],c=P[i+1];for(let t=.0;t<=1;t+=.1){const m1=[(a[0]+b[0])/2,(a[1]+b[1])/2],m2=[(b[0]+c[0])/2,(b[1]+c[1])/2];M.push([(1-t)**2*m1[0]+2*(1-t)*t*b[0]+t*t*m2[0],(1-t)**2*m1[1]+2*(1-t)*t*b[1]+t*t*m2[1]])}}M.push(P.at(-1));
+   const L=[0];for(let i=1;i<M.length;i++)L.push(L[i-1]+Math.hypot(M[i][0]-M[i-1][0],M[i][1]-M[i-1][1]));const T=L.at(-1),at=s=>{let i=1;while(i<L.length-1&&L[i]<s)i++;const f=(s-L[i-1])/(L[i]-L[i-1]||1);return[M[i-1][0]+(M[i][0]-M[i-1][0])*f,M[i-1][1]+(M[i][1]-M[i-1][1])*f,Math.atan2(M[i][1]-M[i-1][1],M[i][0]-M[i-1][0])]};
+   const w=Math.max(7,W*.014)*(d.w||1);const gr=g.createLinearGradient(M[0][0],M[0][1],M.at(-1)[0],M.at(-1)[1]);gr.addColorStop(0,d.c[0]);gr.addColorStop(1,d.c[1]||d.c[0]);const e=at(T);
+   g.beginPath();M.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.strokeStyle='#ffffff';g.lineWidth=w+5;g.stroke();g.strokeStyle=gr;g.lineWidth=w;g.stroke();
+   g.save();g.translate(e[0],e[1]);g.rotate(e[2]);g.beginPath();g.moveTo(w*1.9,0);g.lineTo(-w*.35,-w*1.3);g.lineTo(-w*.35,w*1.3);g.closePath();g.strokeStyle='#fff';g.lineWidth=5;g.stroke();g.fillStyle=d.c[1]||d.c[0];g.fill();g.restore();
+   g.strokeStyle='#ffffffd9';g.lineWidth=2;const st=w*2.6;for(let s=(u*W*.09)%st;s<T-w*.6;s+=st){const a=at(s),k=w*.26;g.save();g.translate(a[0],a[1]);g.rotate(a[2]);g.beginPath();g.moveTo(-k,-k);g.lineTo(k*.5,0);g.lineTo(-k,k);g.stroke();g.restore()}}
+  C[S.cd].nhan.forEach((nh,i)=>{const s=v.chieu(nh.p),d=lb.children[i],w=d.offsetWidth,h=d.offsetHeight;d.style.left=Math.max(w/2+8,Math.min(W-w/2-8,s[0]*W))+'px';d.style.top=Math.max(h+8,Math.min(H-8,s[1]*H))+'px'});if(thay&&!still)lam()};
+ const lam=S.lam=()=>{if(!raf&&S.v)raf=requestAnimationFrame(ve)};
+ new IntersectionObserver(e=>{thay=e.at(-1).isIntersecting;if(thay)lam()}).observe(box);
+ box._mo=()=>{if(S.mo)return;S.mo=1;May3D.mo(cv,'g4',C).then(v=>{S.v=v;v.k=1;v.cut=1;dat(S.cd)}).catch(()=>{const i=new Image;i.src='anh/g4-full.webp';i.alt='Buồng sấy';i.style.width='100%';cv.replaceWith(i);fx.remove()})};
+ $('cd-trong').onclick=()=>dat('trong');$('cd-ngoai').onclick=()=>dat('ngoai');xoay(cv,S);addEventListener('resize',lam);dat('trong');gan.observe(box)}
+// đường cong sấy, số đo trong luận văn
+{const F=[68.8,61.605,56.162,51.085,45.888,40.901,36.103,32.094,27.85,23.718,20.203,17.148,14.7],H=[68.8,62.68,57.812,52.318,47.408,42.414,37.8,33.311,29.431,26.211,23.597,21.432,19.476,17.769,15.99,14.884],x=t=>34+t/480*396,y=v=>206-v/75*200,p=a=>a.map((v,i)=>`${i?'L':'M'}${x(i*30).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+ $('curve').innerHTML=[0,20,40,60].map(v=>`<path d="M34 ${y(v)}H432" stroke="#24444f"/><text x="26" y="${y(v)+5}" text-anchor="end">${v}</text>`).join('')+[0,120,240,360,480].map(t=>`<text x="${x(t)}" y="226" text-anchor="middle">${t}</text>`).join('')+`<text x="232" y="250" text-anchor="middle">phút</text><path class="ln" pathLength="1" stroke="#a9dbe9" d="${p(H)}"/><path class="ln" pathLength="1" stroke="#ef6d3c" d="${p(F)}"/><text class="v" x="${x(225)}" y="${y(43)}">Bơm nhiệt thường</text><text class="v" x="${x(20)}" y="${y(23)}">Tầng sôi</text>`}
+$('lech').innerHTML=[['Dạng A',45.2],['Dạng B',48.5],['Dạng D',20.2],['Dạng E',14.6],['Dạng F',51]].map(([t,v])=>`<div class="${v<15?'e':''}"><span>${t}</span><i style="width:${v/51*100}%">${v.toLocaleString('vi-VN')}</i></div>`).join('');
+
+// ===== Trang tự dựng: đàn con trỏ kéo khung chọn, lớp hiện theo khung =====
+if(!still){
+const cv=$('cv'),g=cv.getContext('2d'),root=document.documentElement,pill=$('pill'),cnt=$('cnt'),fan=$('fan');
+const COL=['#ff8f8f','#ffd166','#8ce99a','#7cc7ff','#c9a2ff','#ffa94d'],small=innerWidth<760,N=small?12:24;
+const L=[...document.querySelectorAll('.word,.mach,[data-f],[data-b],main h1,main h2,main h3,main p,.steps h3,.steps p,.btn,.chips,.big,.may>canvas:first-child,.dk,.doi,.buoc,.lech,.chart,.cfd img,.bv img,.bv figcaption,.white>img,.me img,.me h2,.me a,.me p')];
+let W,H,dpr,queue=[],busy=0,done=0,t0=0,last=0,intro=0,raf=0,mouse=null,fanOn=false,calm=0;
+const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr};size();addEventListener('resize',size);
+const A=Array.from({length:N},(_,i)=>({i,x:W/2,y:H/2,h:0,c:COL[i%6],job:null,a:0}));
+const show=el=>{if(el._s===2)return;el._s=2;done++;el.classList.remove('wait');el.style.clipPath='';el._done?.();if(el.classList.contains('big'))count(el)};
+// số chạy từ 0 tới giá trị thật
+const count=el=>{const T=el._t??=el.textContent,m=T.match(/^(COP )?(\d+(?:,\d+)?)( kg\/h| xe| cụm)?$/);if(!m)return;const v=+m[2].replace(',','.'),dec=m[2].includes(',')?1:0,s=performance.now();const f=n=>{const p=Math.min(1,(n-s)/900);el.textContent=p<1?(m[1]||'')+(v*(1-((1-p)**3))).toFixed(dec).replace('.',',')+(m[3]||''):T;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const frameOf=el=>{const f=el.parentElement?.closest('[data-f]');return !f||f._s===2};
+const io=new IntersectionObserver(es=>{for(const e of es){const el=e.target;if(el._s)continue;
+ if(e.isIntersecting){el._s=1;el._q=performance.now();queue.push(el)}else if(e.boundingClientRect.bottom<0){show(el);io.unobserve(el)}}wake()},{rootMargin:'0px 0px -6% 0px'});
+const fio=new IntersectionObserver(es=>{fanOn=es[0].isIntersecting;wake()},{threshold:.35});fio.observe(fan);
+const start=()=>{root.classList.add('b');done=0;queue=[];for(const a of A)a.job=null;for(const el of L){el._s=0;el.classList.add('wait');el._reset?.();io.unobserve(el);io.observe(el)}t0=performance.now();intro=t0+1100;wake()};
+const all=()=>{io.disconnect();queue=[];for(const a of A)a.job=null;L.forEach(show);intro=0};
+$('skip').onclick=all;$('again').onclick=()=>{scrollTo({top:0,behavior:'instant'});start()};addEventListener('beforeprint',all);
+addEventListener('pointermove',e=>{mouse=[e.clientX,e.clientY]},{passive:true});
+const ease=p=>p<.5?2*p*p:1-((-2*p+2)**2)/2;
+const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+const arrow=(a)=>{g.save();g.translate(a.x,a.y);g.rotate(a.h);g.globalAlpha=a.a;g.fillStyle=a.c;g.strokeStyle='#02090d';g.lineWidth=1.2;g.beginPath();g.moveTo(0,0);g.lineTo(4.5,14);g.lineTo(7.5,8);g.lineTo(14,6);g.closePath();g.fill();g.stroke();g.restore()};
+function tick(n){const dt=Math.min(50,n-last);last=n;raf=0;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+ const isIntro=n<intro;
+ // giao việc: khung màu trước, nội dung trong khung sau
+ if(!isIntro){queue.sort((a,b)=>(b.hasAttribute('data-f')-a.hasAttribute('data-f'))||a._q-b._q);
+  for(const a of A){if(a.job||!queue.length)continue;const i=queue.findIndex(frameOf);if(i<0)break;const el=queue.splice(i,1)[0];a.job={el,t:n,fx:a.a>.05?a.x:Math.random()*W,fy:a.a>.05?a.y:H*Math.random(),s:0}}
+  for(const el of queue.slice())if(n-el._q>4500&&frameOf(el)){queue.splice(queue.indexOf(el),1);show(el)}}
+ busy=queue.length;const fast=queue.length>14?.6:1;let rul=0;
+ const fr=fanOn&&fan.getBoundingClientRect();
+ for(const a of A){const ox=a.x,oy=a.y;let vis=1;
+  if(a.job){busy++;const j=a.job,el=j.el,r=el.getBoundingClientRect(),f=el.hasAttribute('data-f'),go=300*fast,dr=(f?620:Math.min(760,260+r.width*.6))*fast,t=n-j.t;
+   if(t<go){const p=ease(t/go);a.x=j.fx+(r.left-j.fx)*p;a.y=j.fy+(r.top-j.fy)*p}
+   else{const p=ease(Math.min(1,(t-go)/dr)),x2=r.width*p,y2=r.height*(f?p:Math.min(1,.15+p*1.1));a.x=r.left+x2;a.y=r.top+y2;a.h=0;
+    if(p<1)el.style.clipPath=`inset(0 ${100-p*100}% ${Math.max(0,100-y2/r.height*100)}% 0)`;else if(!j.s){j.s=1;show(el);io.unobserve(el)}
+    const o=Math.max(0,1-Math.max(0,t-go-dr)/420);box(r.left,r.top,x2,y2,r,a.c,o,f);rul=Math.max(rul,o);if(!o)a.job=null}
+   if(r.bottom<-40||r.top>H+300){show(el);io.unobserve(el);a.job=null}}
+  else{let tx,ty,k;const T=n/1000;
+   if(isIntro){const q=a.i%2,ang=T*4+a.i*6.283/N*1.6,R=70+(a.i%5)*14;tx=W*(q?.66:.34)+Math.cos(ang)*R+(W*(q?-.16:.16))*Math.sin(T*2.2);ty=H*.5+Math.sin(ang)*R*.8;k=.09}
+   else if(fr){const b=a.i%4,ri=Math.floor(a.i/4)+1,nr=N/4,R=fr.width*.46*ri/nr,an=T*1.7+b*Math.PI/2-ri*.2;tx=fr.left+fr.width/2+Math.cos(an)*R;ty=fr.top+fr.height/2+Math.sin(an)*R;k=.16;a.h=an+2.2}
+   else{const s=a.i*1.7;tx=(mouse?mouse[0]:W/2)+Math.cos(T*.9+s)*(90+a.i*9);ty=(mouse?mouse[1]:H/2)+Math.sin(T*1.2+s)*(60+a.i*6);k=.05;vis=busy||n-calm<900?1:0}
+   k=1-((1-k)**(dt/16));a.x+=(tx-a.x)*k;a.y+=(ty-a.y)*k;if(!fr||isIntro)a.h=Math.atan2(a.y-oy,a.x-ox)+2.2}
+  a.a+=((vis)-a.a)*.12;if(a.a>.03)arrow(a)}
+ if(busy)calm=n;
+ if(rul)rulers(rul);
+ pill.classList.toggle('on',isIntro||busy>0);cnt.textContent=isIntro?'Đang đọc bản vẽ':`Đang dựng ${done}/${L.length} lớp`;
+ if(isIntro||busy||fanOn||n-calm<2600)raf=requestAnimationFrame(tick);else g.clearRect(0,0,W,H)}
+function box(x,y,w,h,r,c,o,f){g.globalAlpha=o;g.strokeStyle='#4aa8ff';g.lineWidth=1.3;g.strokeRect(x+.5,y+.5,w,h);
+ if(f){g.globalAlpha=o*.7;g.strokeStyle='#ef6d3c';g.lineWidth=1;g.beginPath();g.moveTo(x+.5,0);g.lineTo(x+.5,H);g.moveTo(0,y+.5);g.lineTo(W,y+.5);g.stroke();g.globalAlpha=o}
+ g.fillStyle='#fff';g.strokeStyle='#1677d8';for(const u of[0,.5,1])for(const v of[0,.5,1]){if(u===.5&&v===.5)continue;if((u===.5&&w<70)||(v===.5&&h<50))continue;g.fillRect(x+w*u-3,y+h*v-3,6,6);g.strokeRect(x+w*u-3,y+h*v-3,6,6)}
+ if(w>46){const s=`${Math.round(w)} × ${Math.round(h)}`;g.font='600 12px Barlow,Segoe UI,sans-serif';const tw=g.measureText(s).width+12,lx=x+w/2-tw/2,ly=Math.min(H-24,y+h+7);g.fillStyle='#1677d8';g.fillRect(lx,ly,tw,19);g.fillStyle='#fff';g.fillText(s,lx+6,ly+14)}g.globalAlpha=1}
+function rulers(o){const top=document.querySelector('header').getBoundingClientRect().bottom;g.globalAlpha=o*.85;g.fillStyle='#02090d';g.fillRect(0,top,W,16);g.fillRect(0,top,16,H);g.strokeStyle=g.fillStyle='#7fa6b4';g.lineWidth=1;g.font='10px Barlow,Segoe UI,sans-serif';g.beginPath();
+ for(let x=20;x<W;x+=10){const b=x%100===0;g.moveTo(x+.5,top+16);g.lineTo(x+.5,top+(b?4:11));if(b)g.fillText(x,x+3,top+10)}
+ const sy=Math.round(scrollY);for(let y=Math.ceil((sy+top+20)/10)*10;y<sy+H;y+=10){const b=y%100===0,Y=y-sy;g.moveTo(16,Y+.5);g.lineTo(b?4:11,Y+.5)}g.stroke();g.globalAlpha=1}
+start()}
+}</script><script>{
+// ===== một mục lớn mỗi màn hình: lướt một nhịp là sang mục kế =====
+const M=[...document.querySelectorAll('.man')],A=[...document.querySelectorAll('nav a')],nav=document.querySelector('nav'),hd=()=>document.querySelector('header').offsetHeight;let o=-1,raf=0;
+const xem=()=>{raf=0;const y=(hd()+innerHeight)/2;let i=M.findIndex(m=>{const r=m.getBoundingClientRect();return r.top<=y&&r.bottom>y});if(i<0)i=y<M[0].getBoundingClientRect().top?0:M.length-1;if(i===o)return;o=i;M.forEach((m,j)=>m.classList.toggle('on',j===i));
+ for(const a of A){if(a.hash==='#'+M[i].id){a.setAttribute('aria-current','true');nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:'auto'})}else a.removeAttribute('aria-current')}};
+addEventListener('scroll',()=>{raf||=requestAnimationFrame(xem)},{passive:true});addEventListener('resize',xem);document.documentElement.classList.add('m');xem();
+let khoa=0,cuoi=-1e4,lon=0;
+addEventListener('wheel',e=>{const v=Math.abs(e.deltaY);if(e.ctrlKey||e.shiftKey||v<=Math.abs(e.deltaX))return;const n=performance.now(),d=Math.sign(e.deltaY),quan=n-cuoi<140&&v<=lon*1.3;cuoi=n;lon=v;
+ if(n<khoa)return e.preventDefault();const r=M[o].getBoundingClientRect();if((d>0?r.bottom-innerHeight:hd()-r.top)>4)return;
+ const t=M[o+d];if(!t)return;e.preventDefault();if(quan)return;khoa=n+650;scrollTo({top:t.getBoundingClientRect().top+scrollY-hd()})},{passive:false});
+for(const g of document.querySelectorAll('.xem'))g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)for(const q of g.children){q.setAttribute('aria-pressed',q===b);document.getElementById(q.dataset.t).hidden=q!==b}});
+}</script></body></html>
